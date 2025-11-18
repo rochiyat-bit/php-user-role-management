@@ -1,0 +1,68 @@
+includes:
+    - ./vendor/larastan/larastan/extension.neon
+
+parameters:
+    # Analysis level (0-9, 9 being the strictest)
+    level: 8
+
+    # Paths to analyze
+    paths:
+        - app
+        - config
+        - database
+        - routes
+
+    # Paths to exclude from analysis
+    excludePaths:
+        - app/Console/Kernel.php
+        - app/Exceptions/Handler.php
+        - app/Http/Kernel.php
+        - bootstrap
+        - storage
+        - vendor
+        - tests/Pest.php
+        - database/migrations/*
+
+    # Bootstrap files
+    bootstrapFiles:
+        - vendor/autoload.php
+
+    # Check missing types
+    checkMissingIterableValueType: true
+    checkGenericClassInNonGenericObjectType: true
+    checkModelProperties: true
+
+    # Report unmatched ignored errors
+    reportUnmatchedIgnoredErrors: false
+
+    # Parallel processing
+    parallel:
+        maximumNumberOfProcesses: 4
+        processTimeout: 300.0
+
+    # Ignore errors
+    ignoreErrors:
+        # Ignore Laravel's dynamic properties
+        - '#Access to an undefined property Illuminate\\Database\\Eloquent\\Model::\$#'
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder#'
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Relations#'
+
+        # Ignore Laravel's magic methods
+        - '#Method .+ has parameter .+ with no value type specified in iterable type array#'
+
+        # Ignore specific Laravel patterns
+        - '#Unsafe usage of new static#'
+
+    # Type coverage
+    checkAlwaysTrueCheckTypeFunctionCall: true
+    checkAlwaysTrueInstanceof: true
+    checkAlwaysTrueStrictComparison: true
+    checkExplicitMixedMissingReturn: true
+    checkFunctionNameCase: true
+    checkInternalClassCaseSensitivity: true
+
+    # Error format
+    errorFormat: table
+
+    # Cache
+    tmpDir: build/phpstan
